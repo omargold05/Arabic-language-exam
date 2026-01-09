@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان اللغة العربية - الصف الأول الإعدادي - الترم الأول</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Arial', sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .exam-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2c5f2d;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c5f2d;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            color: #555;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .student-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-right: 5px solid #97bc62;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        .info-item {
+            margin: 5px 15px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ddd;
+        }
+        
+        .section-title {
+            background-color: #2c5f2d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .question {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-right: 4px solid #4dabf7;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: #4dabf7;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .options {
+            margin-right: 30px;
+        }
+        
+        .option {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #e7f5ff;
+        }
+        
+        .option.selected {
+            background-color: #d0ebff;
+            border-color: #339af0;
+        }
+        
+        .reading-passage {
+            background-color: #fff9db;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-right: 5px solid #ffd43b;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .poem {
+            text-align: center;
+            font-style: italic;
+            background-color: #e7f5ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-right: 5px solid #4dabf7;
+            font-size: 18px;
+            line-height: 2;
+        }
+        
+        .short-answer {
+            margin-top: 15px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            min-height: 120px;
+            margin-top: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 200px;
+            margin: 40px auto;
+            background-color: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1e421f;
+        }
+        
+        .result {
+            display: none;
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            border: 2px solid #2c5f2d;
+        }
+        
+        .score {
+            font-size: 36px;
+            color: #2c5f2d;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .feedback {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        @media print {
+            .submit-btn, .option:hover, .option.selected {
+                display: none !important;
+            }
+            
+            body {
+                background-color: white;
+            }
+            
+            .exam-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="exam-container">
+        <div class="header">
+            <h1>امتحان اللغة العربية</h1>
+            <h2>الصف الأول الإعدادي - الترم الأول</h2>
+            <p>الزمن: ساعة ونصف | الدرجة الكلية: 50 درجة</p>
+          <P>المصمم:OMAR_KSA</P>
+          <P>(عمر محمود)</P>
+        </div>
+        
+        <div class="student-info">
+            <div class="info-row">
+                <div class="info-item"><strong>اسم الطالب:</strong> ________________</div>
+                <div class="info-item"><strong>الفصل:</strong> ________________</div>
+                <div class="info-item"><strong>التاريخ:</strong> ________________</div>
+            </div>
+        </div>
+        
+        <!-- القسم الأول: فهم النصوص -->
+        <div class="section">
+            <div class="section-title">أولاً: فهم النصوص</div>
+            
+            <div class="reading-passage">
+                <h3>النص القرائي: "الكتاب خير صديق"</h3>
+                <p>الكتاب هو خير جليس للإنسان، فهو ينمي عقله، ويوسع مداركه، ويفتح أمامه آفاقاً جديدة للمعرفة. عندما تقرأ كتاباً، فإنك تسافر عبر الزمان والمكان دون أن تتحرك من مكانك. فالكتاب يعرفك على حضارات الأمم، ويطلعك على تجارب الشعوب، ويقدم لك خلاصة أفكار العلماء والمفكرين.</p>
+                <p>القراءة المنتظمة تساعد الإنسان على تنمية مهاراته اللغوية، وتزيد من ثروته اللغوية، وتعلمه التعبير عن أفكاره بوضوح. كما أن القراءة تمنح الإنسان متعة روحية وفكرية لا تضاهيها متعة. لذلك يجب على كل إنسان أن يجعل القراءة عادة يومية في حياته.</p>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">١</span>
+                <div class="question-text">ما الفكرة الرئيسية التي يدور حولها النص؟</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">أهمية القراءة وفوائدها للإنسان</div>
+                    <div class="option" onclick="selectOption(this)">كيفية اختيار الكتاب المناسب</div>
+                    <div class="option" onclick="selectOption(this)">تاريخ ظهور الكتابة والكتب</div>
+                    <div class="option" onclick="selectOption(this)">أفضل المكتبات في العالم</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">٢</span>
+                <div class="question-text">ما المقصود بقول الكاتب: "تسافر عبر الزمان والمكان دون أن تتحرك من مكانك"؟</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">القراءة تنقل القارئ إلى عوالم مختلفة وتقدم له معلومات عن أماكن وأزمنة متعددة</div>
+                    <div class="option" onclick="selectOption(this)">القراءة تساعد على السفر الحقيقي إلى الدول المختلفة</div>
+                    <div class="option" onclick="selectOption(this)">الكتاب وسيلة مواصلات سريعة وفعالة</div>
+                    <div class="option" onclick="selectOption(this)">القراءة تسبب الدوخة والغثيان مثل السفر</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">٣</span>
+                <div class="question-text">ما معنى كلمة "يضاهيها" كما وردت في النص؟</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">يساويها أو يعادلها</div>
+                    <div class="option" onclick="selectOption(this)">ينتقدها</div>
+                    <div class="option" onclick="selectOption(this)">يختلف عنها</div>
+                    <div class="option" onclick="selectOption(this)">يتبعها</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- القسم الثاني: النصوص الشعرية -->
+        <div class="section">
+            <div class="section-title">ثانياً: النصوص الشعرية</div>
+            
+            <div class="poem">
+                <h3>من قصيدة "أمتي"</h3>
+                <p>أمَّتِي هَلْ لَكِ بَيْنَ الْأُمَمِ *** مَنْبَرٌ لِلصَّوْتِ أَوْ طَبَقُ</p>
+                <p>هَلْ لَكِ فِي الْأَرْضِ مِنْ أَمَلٍ *** إِلَّا رَقِيباً عَلَيْكِ أَوْ حَسَدُ</p>
+                <p>هَلْ لَكِ فِي الْخَفْقِ مِنْ صَدِيقٍ *** سِوَى الضَّحَايَا وَسِوَى الْجَلَدِ</p>
+                <p>يَا أُمَّةً ضَحَّتْ وَلَمْ تَشْكُ *** وَنَازَلَتْ بِالْحِقْدِ كُلَّ حَقَدِ</p>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">٤</span>
+                <div class="question-text">ما الشعور الذي يعبر عنه الشاعر في هذه الأبيات؟</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">الحزن والأسى على حال الأمة</div>
+                    <div class="option" onclick="selectOption(this)">الفرح والابتهاج بنجاح الأمة</div>
+                    <div class="option" onclick="selectOption(this)">الغضب والثورة ضد الأعداء</div>
+                    <div class="option" onclick="selectOption(this)">الفخر والاعتزاز بقوة الأمة</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">٥</span>
+                <div class="question-text">ما معنى كلمة "الخفْقِ" في البيت الثالث؟</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">الدنيا أو العالم</div>
+                    <div class="option" onclick="selectOption(this)">السماء</div>
+                    <div class="option" onclick="selectOption(this)">البحر</div>
+                    <div class="option" onclick="selectOption(this)">الجبل</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">٦</span>
+                <div class="question-text">ما نوع الأسلوب المستخدم في الأبيات؟</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">الاستفهام الإنكاري</div>
+                    <div class="option" onclick="selectOption(this)">النهي والأمر</div>
+                    <div class="option" onclick="selectOption(this)">النداء والمناداة</div>
+                    <div class="option" onclick="selectOption(this)">التعجب والاستغراب</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- القسم الثالث: النحو -->
+        <div class="section">
+            <div class="section-title">ثالثاً: النحو</div>
+            
+            <div class="question">
+                <span class="question-number">٧</span>
+                <div class="question-text">أعرب ما تحته خط: <u>الكتابُ</u> خيرُ صديقٍ.</div>
+                <div class="short-answer">
+                    <textarea placeholder="أدخل إعراب الكلمة هنا..."></textarea>
+                </div>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">٨</span>
+                <div class="question-text">ما نوع الجملة التالية: "ذهبَ التلميذُ إلى المدرسةِ باكراً"؟</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">جملة اسمية</div>
+                    <div class="option" onclick="selectOption(this)">جملة فعلية</div>
+                    <div class="option" onclick="selectOption(this)">شبه جملة</div>
+                    <div class="option" onclick="selectOption(this)">جملة إنشائية</div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <span class="question-number">٩</span>
+                <div class="question-text">اختر الإجابة الصحيحة: المعلمون ______ في الشرح.</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this)">أجاده</div>
+                    <div class="option" onclick="selectOption(this)">أجيدوا</div>
+                    <div class="option" onclick="selectOption(this)">أجادوا</div>
+                    <div class="option" onclick="selectOption(this)">أجيدو</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- القسم الرابع: التعبير -->
+        <div class="section">
+            <div class="section-title">رابعاً: التعبير</div>
+            
+            <div class="question">
+                <span class="question-number">١٠</span>
+                <div class="question-text">اكتب فقرة من خمسة أسطر عن أهمية التعاون بين الطلاب، مستخدماً ما تعلمته من أدوات الربط.</div>
+                <div class="short-answer">
+                    <textarea placeholder="اكتب موضوع التعبير هنا..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <button class="submit-btn" onclick="submitExam()">تسليم الامتحان</button>
+        
+        <div class="result" id="examResult">
+            <h2>نتيجة الامتحان</h2>
+            <div class="score" id="finalScore">0/50</div>
+            <div class="feedback" id="feedbackMessage">جاري تحليل إجاباتك...</div>
+            <button class="submit-btn" onclick="window.location.reload()">محاولة أخرى</button>
+        </div>
+    </div>
+    
+    <script>
+        function selectOption(element) {
+            // إزالة التحديد من جميع الخيارات في نفس السؤال
+            const options = element.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // تحديد الخيار المختار
+            element.classList.add('selected');
+        }
+        
+        function submitExam() {
+            let score = 0;
+            const totalQuestions = 9; // الأسئلة الاختيارية فقط
+            const correctAnswers = [
+                0, // السؤال 1: أهمية القراءة وفوائدها للإنسان
+                0, // السؤال 2: القراءة تنقل القارئ إلى عوالم مختلفة...
+                0, // السؤال 3: يساويها أو يعادلها
+                0, // السؤال 4: الحزن والأسى على حال الأمة
+                0, // السؤال 5: الدنيا أو العالم
+                0, // السؤال 6: الاستفهام الإنكاري
+                1, // السؤال 8: جملة فعلية
+                2  // السؤال 9: أجادوا
+            ];
+            
+            // حساب الدرجات للأسئلة الاختيارية
+            for (let i = 0; i < totalQuestions; i++) {
+                const questionNum = i < 6 ? i + 1 : i + 2; // تخطي السؤال 7 (التعبير)
+                const questionElement = document.querySelectorAll('.question')[questionNum - 1];
+                const selectedOption = questionElement.querySelector('.option.selected');
+                
+                if (selectedOption) {
+                    const options = questionElement.querySelectorAll('.option');
+                    const selectedIndex = Array.from(options).indexOf(selectedOption);
+                    
+                    if (selectedIndex === correctAnswers[i]) {
+                        score += 5; // 5 درجات لكل سؤال
+                        selectedOption.style.backgroundColor = '#d3f9d8';
+                        selectedOption.style.borderColor = '#2b8a3e';
+                    } else {
+                        selectedOption.style.backgroundColor = '#ffe3e3';
+                        selectedOption.style.borderColor = '#c92a2a';
+                        
+                        // عرض الإجابة الصحيحة
+                        const correctOption = options[correctAnswers[i]];
+                        correctOption.style.backgroundColor = '#fff3bf';
+                        correctOption.style.borderColor = '#f08c00';
+                    }
+                }
+            }
+            
+            // عرض النتيجة
+            document.getElementById('finalScore').textContent = `${score}/50`;
+            
+            let feedback = "";
+            if (score >= 45) {
+                feedback = "ممتاز! أداء رائع، أحسنت.";
+            } else if (score >= 35) {
+                feedback = "جيد جداً، لكن هناك بعض النقاط تحتاج إلى مراجعة.";
+            } else if (score >= 25) {
+                feedback = "مقبول، يجب التركيز أكثر على الدروس التي تحتاج إلى تحسين.";
+            } else {
+                feedback = "يجب بذل المزيد من الجهد ومراجعة الدروس جيداً.";
+            }
+            
+            document.getElementById('feedbackMessage').textContent = feedback;
+            document.getElementById('examResult').style.display = 'block';
+            
+            // التمرير إلى النتيجة
+            document.getElementById('examResult').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // للطباعة
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                alert("جارٍ طباعة الامتحان...");
+            }
+        });
+    </script>
+</body>
+</html>
